@@ -19,16 +19,19 @@ apply_theme() {
     # 2. Cari file UserDecorations.conf
     local deco_file=$(find "$theme_path" -maxdepth 1 -type f -name "UserDecorations.conf")
 
-    # Eksekusi Link jika file ditemukan
+    # Eksekusi Copy (bukan Link) jika file ditemukan
     if [[ -n "$anim_file" ]]; then
-        ln -sf "$anim_file" "$CONFIGS_DIR/UserAnimations.conf"
-        echo "UserAnimations linked: $anim_file"
+        cp "$anim_file" "$CONFIGS_DIR/UserAnimations.conf"
+        echo "UserAnimations copied: $anim_file"
     fi
 
     if [[ -n "$deco_file" ]]; then
-        ln -sf "$deco_file" "$CONFIGS_DIR/UserDecorations.conf"
-        echo "UserDecorations linked: $deco_file"
+        cp "$deco_file" "$CONFIGS_DIR/UserDecorations.conf"
+        echo "UserDecorations copied: $deco_file"
     fi
+
+    # Simpan nama tema yang aktif
+    echo "$theme_name" > "$CONFIGS_DIR/.current_theme"
 
     # Refresh Hyprland
     "${SCRIPTSDIR}/Refresh.sh" &
@@ -49,8 +52,10 @@ main() {
     fi
 
     # Tentukan row aktif di Rofi
-    current_anim=$(readlink -f "$CONFIGS_DIR/UserAnimations.conf")
-    current_theme=$(basename "$(dirname "$current_anim")")
+    current_theme=""
+    if [[ -f "$CONFIGS_DIR/.current_theme" ]]; then
+        current_theme=$(cat "$CONFIGS_DIR/.current_theme")
+    fi
 
     default_row=0
     MARKER="👉"

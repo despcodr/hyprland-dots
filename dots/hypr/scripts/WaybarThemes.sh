@@ -22,16 +22,19 @@ apply_theme() {
     # Mencari file yang BUKAN .css dan bukan folder
     local conf_file=$(find "$theme_path" -maxdepth 1 -type f ! -name "*.css" | head -n 1)
 
-    # Eksekusi Link jika file ditemukan
+    # Eksekusi Copy (bukan Link) jika file ditemukan
     if [[ -n "$conf_file" ]]; then
-        ln -sf "$conf_file" "$WAYBAR_CONFIG"
-        echo "Config linked: $conf_file"
+        cp "$conf_file" "$WAYBAR_CONFIG"
+        echo "Config copied: $conf_file"
     fi
 
     if [[ -n "$css_file" ]]; then
-        ln -sf "$css_file" "$WAYBAR_STYLE"
-        echo "Style linked: $css_file"
+        cp "$css_file" "$WAYBAR_STYLE"
+        echo "Style copied: $css_file"
     fi
+
+    # Simpan nama tema yang aktif
+    echo "$theme_name" > "$HOME/.config/waybar/.current_theme"
 
     # Refresh Waybar
     "${SCRIPTSDIR}/Refresh.sh" &
@@ -52,8 +55,10 @@ main() {
     fi
 
     # Tentukan row aktif di Rofi
-    current_target=$(readlink -f "$WAYBAR_CONFIG")
-    current_theme=$(basename "$(dirname "$current_target")")
+    current_theme=""
+    if [[ -f "$HOME/.config/waybar/.current_theme" ]]; then
+        current_theme=$(cat "$HOME/.config/waybar/.current_theme")
+    fi
 
     default_row=0
     MARKER="👉"
