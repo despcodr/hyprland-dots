@@ -1,24 +1,33 @@
 #!/usr/bin/env bash
-# /* ---- 💫 https://github.com/JaKooLit 💫 ---- */  ##
-# for changing Hyprland Layouts (Master or Dwindle) on the fly
+# /* ---- 💫 Modified for Master, Dwindle, and Scrolling 💫 ---- */
 
 notif="$HOME/.config/swaync/images/ja.png"
 
+# Ambil layout yang aktif saat ini
 LAYOUT=$(hyprctl -j getoption general:layout | jq '.str' | sed 's/"//g')
 
 case $LAYOUT in
 "master")
-	hyprctl keyword general:layout dwindle
-	# SUPER+J/K are global and managed by KeybindsLayoutInit.sh; only manage SUPER+O here
-	hyprctl keyword bind SUPER,O,togglesplit
-  notify-send -e -u low -i "$notif" " Dwindle Layout"
-	;;
+    # Pindah dari Master ke Dwindle
+    hyprctl keyword general:layout dwindle
+    hyprctl keyword bind SUPER,O,togglesplit
+    notify-send -e -u low -i "$notif" " Layout: Dwindle"
+    ;;
 "dwindle")
-	hyprctl keyword general:layout master
-	# Drop togglesplit binding on SUPER+O when switching back to master
-	hyprctl keyword unbind SUPER,O
-  notify-send -e -u low -i "$notif" " Master Layout"
-	;;
-*) ;;
-
+    # Pindah dari Dwindle ke Scrolling
+    # Pastikan plugin sudah ter-load sebelumnya di hyprland.conf
+    hyprctl keyword general:layout scrolling
+    hyprctl keyword unbind SUPER,O
+    notify-send -e -u low -i "$notif" " Layout: Scrolling"
+    ;;
+"scrolling")
+    # Pindah dari Scrolling kembali ke Master
+    hyprctl keyword general:layout master
+    hyprctl keyword unbind SUPER,O
+    notify-send -e -u low -i "$notif" " Layout: Master"
+    ;;
+*)
+    # Fallback jika terjadi error, kembalikan ke dwindle
+    hyprctl keyword general:layout dwindle
+    ;;
 esac

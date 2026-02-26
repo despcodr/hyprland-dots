@@ -9,7 +9,7 @@ COLOR_FILE="$HOME/.config/waybar/matugen/pomodoro-colors.sh"
 # Default colors
 COLOR_FOCUS="#B8174A"
 COLOR_BREAK="#F37079"
-COLOR_TEXT="#eeeeee"
+# COLOR_TEXT="#eeeeee"
 COLOR_PAUSED="#13303D"
 
 [[ -f "$COLOR_FILE" ]] && source "$COLOR_FILE"
@@ -110,7 +110,7 @@ update)
         [[ $state == paused ]] && text="Paused ($task)" \
         || [[ $mode == focus ]] && text="Focus ($task)" \
         || text="Break"
-        echo "{\"text\":\"<span color='$COLOR_TEXT'>$text</span>\",\"class\":\"$mode\"}"
+        echo "{\"text\":\"<span>$text</span>\",\"class\":\"$mode\"}"
     else
         echo "{\"text\":\"<span color='$color'>$icon $time_str</span>\",\"class\":\"$mode\"}"
     fi

@@ -1,0 +1,43 @@
+// --- BAR BAGIAN BAWAH (BOTTOM) ---
+{
+  "include": [
+    "$HOME/.config/waybar/Modules",
+    "$HOME/.config/waybar/ModulesWorkspaces",
+    "$HOME/.config/waybar/ModulesCustom",
+    "$HOME/.config/waybar/ModulesGroups",
+    "$HOME/.config/waybar/UserModules"
+  ],
+  "layer": "top",
+  "position": "bottom",
+  "exclusive": true,
+  "passthrough": false,
+  "fixed-center": true,
+  "spacing": 0,
+  "margin-top": 0,
+  "margin-bottom": 9,
+  "margin-left": 18,
+  "margin-right": 18,
+
+  "modules-left": [
+    // "custom/cava_mviz",
+    "hyprland/workspaces#percontext",
+    "custom/separator#blank",
+    "group/notify",
+    "keyboard-state",
+    "group/pomodoro",
+  ],
+  // "modules-center": [
+  // ],
+  "modules-right": [
+    "group/monitor_pc_on_work",
+    "group/music",
+    "pulseaudio",
+    "pulseaudio#microphone",
+    "tray",
+    "clock#ahr",
+    "battery",
+    "group/power"
+  ]
+
+}
+

@@ -153,7 +153,8 @@
 },
 
 "custom/network_usage": {
-    "format": "󰤨 {}", // 󱚺
+    // "format": "󰤨 {}", // 󱚺
+    "format": "RX/TX {}", // 󱚺
     "exec": "bash $HOME/.config/hypr/UserScripts/NetUsage.sh",
     "interval": 60,
 },
@@ -187,5 +188,37 @@
 
 
 
+"custom/navigator": {
+    "format": "󰘖", // Icon utama
+    "on-scroll-up": "hyprctl dispatch workspace e+1",
+    "on-scroll-down": "hyprctl dispatch workspace e-1",
+    "tooltip": false
+},
+
+"group/navigation": {
+    "orientation": "vertical",
+    "modules": [
+        "custom/prev",
+        "custom/next"
+    ]
+},
+
+"custom/prev": {
+    "format": "", // Icon: Chevron Up (Nerd Font)
+    "on-click": "hyprctl dispatch layoutmsg focus l",
+    "tooltip-format": "Previous Workspace"
+},
+
+"custom/next": {
+    "format": "", // Icon: Chevron Down (Nerd Font)
+    "on-click": "hyprctl dispatch layoutmsg focus r",
+    "tooltip-format": "Next Workspace"
+},
+
+"custom/capslock": {
+    "exec": "if [ $(cat /sys/class/leds/*::capslock/brightness) -ne 0 ]; then echo '[A]'; else echo '[a]'; fi",
+    "interval": 0, // Cek setiap 1 detik saja
+    "tooltip": false
+}
 
 }

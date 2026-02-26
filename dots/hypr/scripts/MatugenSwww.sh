@@ -51,3 +51,5 @@ cp -f "$wallpaper_path" "$wallpaper_current" || true
 
 
 matugen image "$wallpaper_path" -t scheme-tonal-spot -m dark
+# matugen image "$wallpaper_path" -t scheme-fidelity -m dark
+# matugen image "$wallpaper_path" -t scheme-monochrome -m dark

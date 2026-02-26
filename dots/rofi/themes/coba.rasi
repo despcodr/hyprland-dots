@@ -1,0 +1,235 @@
+/* ---- 💫 https://github.com/JaKooLit 💫 ---- */
+/* KooL Hyprland Rofi Style 6 */
+
+/* ---- Configuration ---- */
+
+configuration {
+    modi:                       "drun,run,filebrowser";
+    show-icons:                 true;
+    display-drun:               "  apps";
+    display-run:                "  term";
+    display-filebrowser:        "  files";
+    display-window:             "  window";
+    drun-display-format:        "{name}";
+    hover-select:               true;
+    me-select-entry:            "MouseSecondary";
+    me-accept-entry:            "MousePrimary";
+    window-format:              "{w} · {c} · {t}";
+}
+
+/* ---- Load wallust colors ---- */
+@theme "~/.config/rofi/matugen/rofi-colors.rasi"
+
+/* ---- Global Properties ---- */
+* {
+
+    background-alt:              rgba(255, 255, 255, 0.1);
+    selected:                    rgba(255, 255, 255, 0.25);
+    active:                      @primary;
+    urgent:                      rgba(255, 80, 80, 0.8);
+
+
+    text-selected:               @on-surface;
+    text-color:                  @on-surface;
+    
+}
+
+/* ---- Window ---- */
+window {
+    // Default
+    enabled:                    true;
+    fullscreen:                 false;
+    transparency:               "real";
+    cursor:                     "default";
+    spacing:                    0px;
+    border:                     2px;
+    border-color:               @outline-variant;
+    border-radius:              21px;
+    location:                   center;
+    anchor:                     center;
+
+    // Style Values
+    width:                      35%;
+    background-color:           rgba(30, 30, 30, 0.63);
+}
+
+/* ----- Main Box ----- */
+mainbox {
+    enabled:                     true;
+    orientation:                 vertical;
+    children:                    [ "inputbar", "listbox" ];
+    background-color:            transparent;
+}
+
+
+/* ---- Inputbar ---- */
+inputbar {
+    enabled:                     true;
+    padding:                     15px;
+    margin:                      0px;
+    background-color:            transparent;
+    border-radius:               20px;
+    orientation:                 horizontal;
+    children:                    ["entry"];
+}
+
+/* ---- Entry input ---- */
+entry {
+    enabled:                     true;
+    expand:                      true;
+    padding:                     5px;
+    border-radius:               8px;
+    background-color:            transparent;
+    text-color:                  inherit;
+    cursor:                      text;
+    placeholder:                 "Search"; // << Search symbol
+    placeholder-color:           @primary;
+}
+
+/* ---- Listbox ---- */
+listbox {
+    spacing:                     10px;
+    padding:                     10px;
+    background-color:            transparent;
+    orientation:                 vertical;
+    children:                    [ "message", "listview" ];
+}
+
+/* ---- Listview ---- */
+listview {
+    enabled:                     true;
+    columns:                     1;
+    lines:                       8;
+    cycle:                       true;
+    dynamic:                     true;
+    scrollbar:                   false;
+    layout:                      vertical;
+    reverse:                     false;
+    fixed-height:                true;
+    fixed-columns:               true;
+    spacing:                     3px;
+    padding:                     5px 15px;
+    background-color:            transparent;
+    //  Adapt rofi theme
+    border:                      0px;
+}
+
+/* ---- Scrollbar ---- */
+scrollbar {
+    border:						0px;
+    border-radius:				10px;
+    background-color:			transparent;
+    handle-color: 				@active;
+    handle-width: 				2px ;
+    padding:      				0;
+}
+/* ---- Dummy ---- */
+dummy {
+    expand:                      true;
+    background-color:            transparent;
+}
+
+/* ---- Mode Switcher ---- */
+mode-switcher{
+    enabled:                     true;
+    spacing:                     10px;
+    background-color:            transparent;
+}
+button {
+    width:                       5%;
+    padding:                     12px;
+    border-radius:               12px;
+    background-color:            rgba(255, 255, 255, 0.08);
+    text-color:                  inherit;
+    cursor:                      pointer;
+}
+button selected {
+    background-color:            rgba(255, 255, 255, 0.25);
+    text-color:                  @text-selected;
+}
+
+
+/* ---- Elements ---- */
+element {
+    enabled:                     true;
+    spacing:                     8px;
+    padding:                     8px 10px;
+    border-radius:               8px;
+    background-color:            transparent;
+    cursor:                      pointer;
+}
+
+element normal.normal {
+    background-color:            transparent;
+    text-color:                  inherit;
+}
+element normal.urgent {
+    background-color:            rgba(255, 80, 80, 0.3);
+    text-color:                  @text-color;
+}
+
+element-text selected,
+element normal.active {
+    background-color:            @primary;
+    text-color:                  @surface;
+}
+
+element selected.normal {
+    background-color:            @primary;
+    text-color:                  @text-selected;
+}
+element selected.urgent {
+    background-color:            rgba(255, 80, 80, 0.4);
+    text-color:                  @text-selected;
+}
+element selected.active {
+    background-color:            @primary;
+    text-color:                  @text-selected;
+}
+// Adapt rofi theme
+element alternate.normal {
+    background-color:            transparent;
+    text-color:                  inherit;
+}
+element alternate.urgent {
+    background-color:            transparent;
+    text-color:                  inherit;
+}
+element alternate.active {
+    background-color:            transparent;
+    text-color:                  inherit;
+}
+element-icon {
+    background-color:            transparent;
+    text-color:                  inherit;
+    size:                        28px;
+    cursor:                      inherit;
+}
+element-text {
+    background-color:            transparent;
+    text-color:                  inherit;
+    cursor:                      inherit;
+    vertical-align:              0.5;
+    horizontal-align:            0.0;
+}
+
+/* ---- Message ---- */
+message {
+    background-color:            transparent;
+    border:                      0px;
+}
+textbox {
+    margin:                      10px;
+    padding:                     12px;
+    border-radius:               10px;
+    background-color:            rgba(255, 255, 255, 0.12);
+    text-color:                  @text-color;
+    vertical-align:              0.5;
+    horizontal-align:            0.5;
+}
+error-message {
+    padding:                     12px;
+    border-radius:               20px;
+    background-color:            rgba(255, 255, 255, 0.1);
+    text-color:                  @text-color;
+}

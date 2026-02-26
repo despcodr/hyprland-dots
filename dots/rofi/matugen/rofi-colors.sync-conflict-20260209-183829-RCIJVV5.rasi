@@ -1,0 +1,70 @@
+* {
+    /* ---- Primary ---- */
+    primary: #b4d087;
+    on-primary: #223600;
+    primary-container: #374d13;
+    on-primary-container: #d0eda1;
+
+    /* ---- Secondary ---- */
+    secondary: #c1caac;
+    on-secondary: #2b331e;
+    secondary-container: #414a32;
+    on-secondary-container: #dde7c7;
+
+    /* ---- Tertiary ---- */
+    tertiary: #a0d0ca;
+    on-tertiary: #003733;
+    tertiary-container: #1f4e4a;
+    on-tertiary-container: #bcece6;
+
+    /* ---- Error ---- */
+    error: #ffb4ab;
+    on-error: #690005;
+    error-container: #93000a;
+    on-error-container: #ffdad6;
+
+    /* ---- Background & Surface ---- */
+    background: #12140e;
+    on-background: #e2e3d8;
+    surface: #12140e;
+    on-surface: #e2e3d8;
+    surface-variant: #45483d;
+    on-surface-variant: #c5c8b9;
+    surface-tint: #b4d087;
+
+    /* ---- Surface Roles (M3) ---- */
+    surface-dim: #12140e;
+    surface-bright: #383a32;
+    surface-container-lowest: #0d0f09;
+    surface-container-low: #1a1c16;
+    surface-container: #1e2019;
+    surface-container-high: #292b23;
+    surface-container-highest: #33362e;
+
+    /* ---- Outline & Misc ---- */
+    outline: #8f9285;
+    outline-variant: #45483d;
+    shadow: #000000;
+    scrim: #000000;
+
+    /* ---- Inverse ---- */
+    inverse-surface: #e2e3d8;
+    inverse-on-surface: #2f312a;
+    inverse-primary: #4e6629;
+
+    /* ---- Fixed Roles ---- */
+    primary-fixed: #d0eda1;
+    primary-fixed-dim: #b4d087;
+    on-primary-fixed: #121f00;
+    on-primary-fixed-variant: #374d13;
+
+    secondary-fixed: #dde7c7;
+    secondary-fixed-dim: #c1caac;
+    on-secondary-fixed: #161e0a;
+    on-secondary-fixed-variant: #414a32;
+
+    tertiary-fixed: #bcece6;
+    tertiary-fixed-dim: #a0d0ca;
+    on-tertiary-fixed: #00201e;
+    on-tertiary-fixed-variant: #1f4e4a;
+}

@@ -1,172 +1,133 @@
 #!/usr/bin/env bash
-# /* ---- 💫 https://github.com/JaKooLit 💫 ---- */  ##
-# Screenshots scripts
+# /* ---- 💫 Optimized for Hyprshot 💫 ---- */
 
-# variables
+# Variables
 time=$(date "+%d-%b_%H-%M-%S")
 dir="$(xdg-user-dir PICTURES)/Screenshots"
+# Kita biarkan Hyprshot menangani nama file agar lebih konsisten, 
+# tapi jika ingin custom, kita set variabel di bawah:
 file="Screenshot_${time}_${RANDOM}.png"
 
 iDIR="$HOME/.config/swaync/icons"
 iDoR="$HOME/.config/swaync/images"
 sDIR="$HOME/.config/hypr/scripts"
 
-active_window_class=$(hyprctl -j activewindow | jq -r '(.class)')
-active_window_file="Screenshot_${time}_${active_window_class}.png"
-active_window_path="${dir}/${active_window_file}"
+# Pastikan folder ada
+[[ ! -d "$dir" ]] && mkdir -p "$dir"
 
 notify_cmd_base="notify-send -t 10000 -A action1=Open -A action2=Delete -h string:x-canonical-private-synchronous:shot-notify"
-notify_cmd_shot="${notify_cmd_base} -i ${iDIR}/picture.png "
-notify_cmd_shot_win="${notify_cmd_base} -i ${iDIR}/picture.png "
-notify_cmd_NOT="notify-send -u low -i ${iDoR}/note.png "
+notify_cmd_shot="${notify_cmd_base} -i ${iDIR}/picture.png"
+notify_cmd_NOT="notify-send -u low -i ${iDoR}/note.png"
 
-# notify and view screenshot
+# Fungsi Notifikasi & Aksi
 notify_view() {
-    if [[ "$1" == "active" ]]; then
-        if [[ -e "${active_window_path}" ]]; then
-			"${sDIR}/Sounds.sh" --screenshot        
-            resp=$(timeout 5 ${notify_cmd_shot_win} " Screenshot of:" " ${active_window_class} Saved.")
-            case "$resp" in
-				action1)
-					xdg-open "${active_window_path}" &
-					;;
-				action2)
-					rm "${active_window_path}" &
-					;;
-			esac
-        else
-            ${notify_cmd_NOT} " Screenshot of:" " ${active_window_class} NOT Saved."
-            "${sDIR}/Sounds.sh" --error
-        fi
-
-    elif [[ "$1" == "swappy" ]]; then
-		"${sDIR}/Sounds.sh" --screenshot
-		resp=$(${notify_cmd_shot} " Screenshot:" " Captured by Swappy")
-		case "$resp" in
-			action1)
-				swappy -f - <"$tmpfile"
-				;;
-			action2)
-				rm "$tmpfile"
-				;;
-		esac
-
+    local target_file="$1"
+    if [[ -f "$target_file" ]]; then
+        # Putar suara jika script-nya ada
+        [[ -f "${sDIR}/Sounds.sh" ]] && "${sDIR}/Sounds.sh" --screenshot
+        
+        resp=$(timeout 10 ${notify_cmd_shot} "Screenshot Saved" "Location: ${target_file}")
+        
+        case "$resp" in
+            action1) xdg-open "$target_file" & ;;
+            action2) rm "$target_file" ;;
+        esac
     else
-        local check_file="${dir}/${file}"
-        if [[ -e "$check_file" ]]; then
-            "${sDIR}/Sounds.sh" --screenshot
-            resp=$(timeout 5 ${notify_cmd_shot} " Screenshot" " Saved")
-			case "$resp" in
-				action1)
-					xdg-open "${check_file}" &
-					;;
-				action2)
-					rm "${check_file}" &
-					;;
-			esac
-        else
-            ${notify_cmd_NOT} " Screenshot" " NOT Saved"
-            "${sDIR}/Sounds.sh" --error
-        fi
+        [[ -f "${sDIR}/Sounds.sh" ]] && "${sDIR}/Sounds.sh" --error
+        ${notify_cmd_NOT} "Screenshot" "Action Cancelled or Failed"
     fi
 }
 
-# countdown
+# countdown() {
+#     for sec in $(seq $1 -1 1); do
+#         notify-send -h string:x-canonical-private-synchronous:shot-notify -t 1000 -i "$iDIR/timer.png" "Taking shot" "in: $sec secs"
+#         sleep 1
+#     done
+# }
+
 countdown() {
-	for sec in $(seq $1 -1 1); do
-		notify-send -h string:x-canonical-private-synchronous:shot-notify -t 1000 -i "$iDIR"/timer.png  " Taking shot" " in: $sec secs"
-		sleep 1
-	done
+    for sec in $(seq $1 -1 1); do
+        # Kita tambahkan ID unik agar notifikasi menimpa yang sebelumnya
+        notify-send "Taking shot" "in: $sec secs" \
+            -i "$iDIR/timer.png" \
+            -h string:x-canonical-private-synchronous:shot-notify \
+            -h int:value:$(( ($sec * 100) / $1 )) \
+            -t 1100
+        sleep 1
+    done
+    
+    # Notifikasi terakhir untuk memberi tahu proses selesai
+    notify-send "Taking shot" "Now!" \
+        -i "$iDIR/timer.png" \
+        -h string:x-canonical-private-synchronous:shot-notify \
+        -t 1000
 }
 
-# take shots
+# --- TAKE SHOTS FUNCTIONS ---
+
+# shotnow() {
+#     # Ambil seluruh output/monitor dengan click monitor mana yang mau di screenshot
+#     hyprshot -m output -o "$dir" -f "$file" --silent
+#     notify_view "$dir/$file"
+# }
+
 shotnow() {
-	cd ${dir} && grim - | tee "$file" | wl-copy
-	sleep 2
-	notify_view
+    # Tambahkan '-m active' supaya langsung jepret monitor yang ada kursornya
+    hyprshot -m output -m active -o "$dir" -f "$file" --silent
+    notify_view "$dir/$file"
 }
 
 shot5() {
-	countdown '5'
-	sleep 1 && cd ${dir} && grim - | tee "$file" | wl-copy
-	sleep 1
-	notify_view
+    countdown '5'
+    # Tambahkan -m active supaya langsung jepret monitor tempat kursor berada
+    hyprshot -m output -m active -o "$dir" -f "$file" --silent
+    notify_view "$dir/$file"
 }
 
 shot10() {
-	countdown '10'
-	sleep 1 && cd ${dir} && grim - | tee "$file" | wl-copy
-	notify_view
+    countdown '10'
+    # Sama juga di sini, biar otomatis
+    hyprshot -m output -m active -o "$dir" -f "$file" --silent
+    notify_view "$dir/$file"
 }
 
 shotwin() {
-	w_pos=$(hyprctl activewindow | grep 'at:' | cut -d':' -f2 | tr -d ' ' | tail -n1)
-	w_size=$(hyprctl activewindow | grep 'size:' | cut -d':' -f2 | tr -d ' ' | tail -n1 | sed s/,/x/g)
-	cd ${dir} && grim -g "$w_pos $w_size" - | tee "$file" | wl-copy
-	notify_view
+    # Mode window: klik pada jendela yang diinginkan
+    # Kita gunakan -z agar lebih akurat jika jendela bergerak
+    hyprshot -m window -z -o "$dir" -f "$file" --silent
+    notify_view "$dir/$file"
 }
 
-# shotarea() {
-# 	tmpfile=$(mktemp)
-# 	grim -g "$(slurp)" - >"$tmpfile"
-#
-#   # Copy with saving
-# 	if [[ -s "$tmpfile" ]]; then
-# 		wl-copy <"$tmpfile"
-# 		mv "$tmpfile" "$dir/$file"
-# 	fi
-# 	notify_view
-# }
-
 shotarea() {
-    # --freeze adalah kunci agar layar berhenti bergerak
-    if grimblast --freeze save area "$dir/$file" ; then
-        wl-copy < "$dir/$file"
-        notify_view
-    fi
+    # Mode region: pilih area dengan mouse + Freeze
+    hyprshot -m region -z -o "$dir" -f "$file" --silent
+    notify_view "$dir/$file"
 }
 
 shotactive() {
-    active_window_class=$(hyprctl -j activewindow | jq -r '(.class)')
-    active_window_file="Screenshot_${time}_${active_window_class}.png"
-    active_window_path="${dir}/${active_window_file}"
-
-    hyprctl -j activewindow | jq -r '"\(.at[0]),\(.at[1]) \(.size[0])x\(.size[1])"' | grim -g - "${active_window_path}"
-	sleep 1
-    notify_view "active"
+    # Langsung ambil jendela yang sedang fokus tanpa klik lagi
+    # Hyprshot sangat pintar di sini dibanding manual hyprctl jq
+    hyprshot -m window -m active -o "$dir" -f "$file" --silent
+    notify_view "$dir/$file"
 }
 
 shotswappy() {
-	tmpfile=$(mktemp)
-	grim -g "$(slurp)" - >"$tmpfile" 
-
-  # Copy without saving
-  if [[ -s "$tmpfile" ]]; then
-		wl-copy <"$tmpfile"
-    notify_view "swappy"
-  fi
+    # Ambil area, lalu kirim ke swappy tanpa simpan permanen dulu
+    # Hyprshot mendukung output raw data yang bisa di-pipe
+    hyprshot -m region -z --raw | swappy -f -
+    # Notifikasi sederhana karena swappy punya alur simpan sendiri
+    ${notify_cmd_shot} "Swappy" "Editor Opened"
 }
 
-if [[ ! -d "$dir" ]]; then
-	mkdir -p "$dir"
-fi
-
-if [[ "$1" == "--now" ]]; then
-	shotnow
-elif [[ "$1" == "--in5" ]]; then
-	shot5
-elif [[ "$1" == "--in10" ]]; then
-	shot10
-elif [[ "$1" == "--win" ]]; then
-	shotwin
-elif [[ "$1" == "--area" ]]; then
-	shotarea
-elif [[ "$1" == "--active" ]]; then
-	shotactive
-elif [[ "$1" == "--swappy" ]]; then
-	shotswappy
-else
-	echo -e "Available Options : --now --in5 --in10 --win --area --active --swappy"
-fi
+# Main Logic
+case "$1" in
+    --now)    shotnow ;;
+    --in5)    shot5 ;;
+    --win)    shotwin ;;
+    --area)   shotarea ;;
+    --active) shotactive ;;
+    --swappy) shotswappy ;;
+    *)        echo "Options: --now --in5 --win --area --active --swappy" ;;
+esac
 
 exit 0

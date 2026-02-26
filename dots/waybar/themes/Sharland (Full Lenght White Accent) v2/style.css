@@ -1,0 +1,221 @@
+/* ================================================== */
+/* 🎧 LO-FI VIBES WAYBAR - FULL CONFIG               */
+/* Palette: Matugen, Dark */
+/* ================================================== */
+
+@import '../../.config/waybar/matugen/waybar-colors.css';
+
+/* ---------- COLORS ---------- */
+
+@define-color bar-bg rgba(0,0,0,0);
+
+@define-color background-primary alpha(@surface, 0.81); 
+@define-color text @on_background;
+
+/* @define-color bg-active @primary;   */
+@define-color bg-active @on_background;  
+@define-color color-alt1 @inverse_surface;  
+@define-color color-alt2 @surface_tint;  
+@define-color color-alt3 @on_background;  
+
+
+
+/* ---------- GLOBAL ---------- */
+
+* {
+    border: none;
+    outline: none;
+  /*  font-family: "JetBrainsMono Nerd Font", "Inter"; */
+    font-family: "Google Sans Flex","JetBrains Mono NF", "Font Awesome 7 Free";
+    font-size: 13px;
+    font-weight: bold;
+letter-spacing: 0.5px;
+}
+
+
+/* ---------- WAYBAR WINDOW ---------- */
+
+window#waybar {
+    background: alpha(@surface, 0.63); ;
+    min-height: 36px;
+    border-radius: 12px;
+    /* box-shadow: 0 0 15px rgba(0,0,0,0.9); */
+    
+    
+}
+
+
+#workspaces {
+    color: @text;
+    margin: 0 9px;  
+    
+     margin: 5px 9px;
+    
+}
+
+#workspaces button {
+    color: @text;
+    padding: 0 5px;
+    transition: all 0.5s ease;
+}
+
+#workspaces button.active {
+    background: alpha(@bg-active, 1);
+    color: @background-primary;
+    
+    min-width: 27px;
+}
+
+#workspaces button.urgent {
+    background: @color-alt1;
+    color: @text;
+}
+
+#workspaces button:hover {
+    background: rgba(255,255,255,0.3);
+}
+
+
+#custom-pomodoro_timer, #custom-pomodoro_task  {
+    margin: 6px 0;
+    border-radius: 0px;
+    padding: 0 0 0 0px;
+    /* background: alpha(@backround-alt, 0.81); */
+    color: @text;
+}
+
+#custom-pomodoro_timer {
+    border-radius: 0 7px  7px 0;
+    padding: 0 11px 0 0px;
+
+}
+
+
+/* ---------- MINIMALIST BLACK TEXT MODULES ---------- */
+/* Tanpa background, teks hitam pekat, tanpa border */
+
+#cpu,
+#memory,
+#temperature,
+#custom-network_usage
+{
+    background: transparent;
+    color: @text;
+    border: none;
+    border-bottom: none;
+    font-weight: 800;
+    padding: 0 9px;
+}
+
+
+
+
+
+#custom-swaync,
+#custom-multi-clock,
+#keyboard-state,
+#custom-hyprpicker,
+#idle_inhibitor
+{
+    /* background: alpha(@primary, 1); */
+    color: @text;
+    
+    border: none;
+    border-bottom: none;
+    font-weight: 800;
+    margin: 6px 0;
+    padding: 0 2px;
+   
+}
+
+
+
+
+#custom-playerctl,
+#pulseaudio {
+    color: @text;
+    padding: 0px 9px;
+}
+#custom-cava_mviz {
+	padding: 0px 6px 0 0px;
+}
+
+
+
+/* #pulseaudio.muted {
+    color: #666666;
+} */
+
+
+#tray {
+    /* background: #834006 ;
+    color: @text; */
+    color: @text;
+    /* margin: 0 9px 0 0; */
+    /* padding: 0 0 0 15px; */
+     /* margin: 5px 4px 5px 8px; */
+    padding: 0 9px;
+
+
+}
+
+#clock {
+    color: @text;
+    
+    padding: 0 9px;
+	font-size: 14px;
+    margin-right: 6px;
+    /* margin: 0 9px 0 0;  */
+     /* margin: 5px 4px; */
+}
+
+#battery {
+    color: @text;
+    
+    padding: 0 9px;
+	font-size: 14px;
+    margin-right: 6px;
+    /* margin: 0 9px 0 0;  */
+     /* margin: 5px 4px; */
+}
+
+
+
+
+#custom-uptime {
+    color: @text;
+    /* margin: 0 9px 0 0; */
+    padding: 0 15px ;
+     /* margin: 5px 4px; */
+}
+ 
+
+#custom-power {
+
+    background: @bg-active; ;
+    color: @background-primary;
+    padding: 6px 9px 6px 6px;
+    /* margin: 5px 4px; */
+    border-radius: 12px;
+}
+
+
+/* ---------- SEPARATORS & MISC ---------- */
+
+#custom-separator#blank {
+    background: transparent;
+    color: transparent;
+    border: none;
+    margin: 0;
+    padding: 0 10px;
+}
+
+
+/* ---------- TOOLTIP ---------- */
+
+tooltip {
+    color: @text-white;
+    border: 1px solid @mustard;
+    
+    padding: 8px;
+}

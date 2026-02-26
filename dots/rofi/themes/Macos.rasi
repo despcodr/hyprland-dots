@@ -1,0 +1,159 @@
+/* ---- 🍎 macOS Tahoe - Compact Original Colors 🍎 ---- */
+
+configuration {
+    modi:                       "drun,run,filebrowser";
+    show-icons:                 true;
+    display-drun:               "  apps";
+    display-run:                "  term";
+    display-filebrowser:        "  files";
+    drun-display-format:        "{name}";
+    hover-select:               true;
+    me-select-entry:            "MouseSecondary";
+    me-accept-entry:            "MousePrimary";
+    window-format:              "{w} · {c} · {t}";
+}
+
+/* ---- Load wallust colors ---- */
+@theme "~/.config/rofi/matugen/rofi-colors.rasi"
+
+/* ---- Global Properties (Tidak Diubah) ---- */
+* {
+    background-alt:              @on-secondary;
+    selected:                    @primary;
+    active:                      @background;
+    urgent:                      @error;
+    text-selected:               @background;
+    text-color:                  @on-background;
+    border-color:                @on-background;
+}
+
+/* ---- Window (Dikecilkan) ---- */
+window {
+    enabled:                    true;
+    fullscreen:                 false;
+    transparency:               "real";
+    cursor:                     "default";
+    spacing:                    0px;
+    border-radius:              20px;
+    location:                   center;
+    anchor:                     center;
+    width:                      500px; /* Diperkecil dari 50% */
+    background-color:           #00000099;
+}
+
+/* ----- Main Box ----- */
+mainbox {
+    enabled:                    true;
+    orientation:                vertical;
+    children:                   [ "inputbar", "listbox" ];
+    background-color:           @background-alt;
+}
+
+/* ---- Inputbar (Compact dengan Background) ---- */
+inputbar {
+    enabled:                    true;
+    padding:                    50px 15px; /* Padding dikurangi agar lebih pendek */
+    margin:                     8px;
+    background-color:           transparent;
+    border-radius:              15px;
+    orientation:                horizontal;
+    children:                   [ "entry", "dummy", "mode-switcher" ];
+    background-image:           url("~/.config/rofi/.current_wallpaper", width);
+}
+
+/* ---- Entry input ---- */
+entry {
+    enabled:                    true;
+    expand:                     false;
+    width:                      200px; /* Diperkecil */
+    padding:                    8px;
+    border-radius:              10px;
+    background-color:           @background-alt;
+    text-color:                 inherit;
+    cursor:                     text;
+    placeholder:                "  Search";
+    placeholder-color:          inherit;
+}
+
+/* ---- Listbox ---- */
+listbox {
+    spacing:                    5px;
+    padding:                    5px;
+    background-color:           transparent;
+    orientation:                vertical;
+    children:                   [ "message", "listview" ];
+}
+
+/* ---- Listview (Single Column untuk Minimalis) ---- */
+listview {
+    enabled:                    true;
+    columns:                    1;
+    lines:                      6;
+    cycle:                      true;
+    dynamic:                    true;
+    scrollbar:                  false;
+    layout:                     vertical;
+    reverse:                    false;
+    fixed-height:               true;
+    fixed-columns:              true;
+    spacing:                    5px;
+    padding:                    5px;
+    background-color:           @background-alt;
+    border:                     0px;
+}
+
+/* ---- Elements ---- */
+element {
+    enabled:                    true;
+    spacing:                    10px;
+    padding:                    8px 12px;
+    border-radius:              10px;
+    background-color:           transparent;
+    cursor:                     pointer;
+}
+
+element normal.normal {
+    background-color:           inherit;
+    text-color:                 inherit;
+}
+
+element selected.normal {
+    background-color:           @selected;
+    text-color:                 @text-selected;
+}
+
+element-icon {
+    background-color:           transparent;
+    size:                       32px; /* Ikon sedikit lebih kecil */
+    cursor:                     inherit;
+}
+
+element-text {
+    background-color:           transparent;
+    text-color:                 inherit;
+    vertical-align:             0.5;
+    horizontal-align:           0.0;
+}
+
+/* ---- Dummy & Mode Switcher ---- */
+dummy { expand: true; background-color: transparent; }
+
+mode-switcher{
+    enabled:                    true;
+    spacing:                    8px;
+    background-color:           transparent;
+}
+
+button {
+    width:                      40px;
+    padding:                    8px;
+    border-radius:              10px;
+    background-color:           @background-alt;
+    text-color:                 inherit;
+    cursor:                     pointer;
+}
+
+button selected {
+    background-color:           @selected;
+    text-color:                 @text-selected;
+}

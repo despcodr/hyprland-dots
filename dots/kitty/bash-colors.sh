@@ -1,2 +1,2 @@
-export MATUGEN_PRIMARY_HEX="#b5c4ff"
-export MATUGEN_ON_SURFACE_HEX="#c6c6d0"
+export MATUGEN_PRIMARY_HEX="#a4c9fe"
+export MATUGEN_ON_SURFACE_HEX="#c3c6cf"

@@ -133,6 +133,18 @@
         "custom/network_usage",
         "network#speed"
     ]
+},
+
+"group/network": {
+    "orientation": "inherit",
+    "drawer": {
+        "transition-duration": 500,
+        "transition-left-to-right": true
+    },
+    "modules": [
+        "custom/network_usage",
+        "network#speed"
+    ]
 }
 
 }

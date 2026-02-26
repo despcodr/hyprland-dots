@@ -70,6 +70,34 @@ RANDOM_PIC_NAME=". random"
 # Rofi command
 rofi_command="rofi -i -show -dmenu -config $rofi_theme -theme-str $rofi_override"
 
+
+# Fungsi untuk list isi folder (Sub-folder dan Files)
+list_contents() {
+    local dir="$1"
+    # Tampilkan opsi ".." untuk kembali ke atas jika bukan di root wallDIR
+    if [[ "$dir" != "$wallDIR" ]]; then
+        printf "..\x00icon\x1fgo-up\n"
+    fi
+
+    # List Folder Terlebih Dahulu
+    find "$dir" -maxdepth 1 -mindepth 1 -type d | sort | while read -r d; do
+        printf "%s/\x00icon\x1ffolder\n" "$(basename "$d")"
+    done
+
+    # List File Wallpaper & Video
+    find "$dir" -maxdepth 1 -mindepth 1 -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.gif" -o -iname "*.webp" -o -iname "*.mp4" -o -iname "*.mkv" -o -iname "*.webm" \) | sort | while read -r f; do
+        pic_name=$(basename "$f")
+        # Logika preview (Thumbnail) tetap dipertahankan
+        if [[ "$pic_name" =~ \.(mp4|mkv|webm|gif)$ ]]; then
+             # Gunakan cache preview yang sudah ada di script kamu
+             printf "%s\x00icon\x1f%s\n" "$pic_name" "$HOME/.cache/video_preview/${pic_name}.png"
+        else
+             printf "%s\x00icon\x1f%s\n" "$pic_name" "$f"
+        fi
+    done
+}
+
+
 # Sorting Wallpapers
 menu() {
   IFS=$'\n' sorted_options=($(sort <<<"${PICS[*]}"))
@@ -77,23 +105,26 @@ menu() {
   printf "%s\x00icon\x1f%s\n" "$RANDOM_PIC_NAME" "$RANDOM_PIC"
 
   for pic_path in "${sorted_options[@]}"; do
+    # Mengambil path relatif dari wallDIR agar folder terlihat di Rofi
+    relative_path="${pic_path#$wallDIR/}"
     pic_name=$(basename "$pic_path")
+    
     if [[ "$pic_name" =~ \.gif$ ]]; then
       cache_gif_image="$HOME/.cache/gif_preview/${pic_name}.png"
       if [[ ! -f "$cache_gif_image" ]]; then
         mkdir -p "$HOME/.cache/gif_preview"
         magick "$pic_path[0]" -resize 1920x1080 "$cache_gif_image"
       fi
-      printf "%s\x00icon\x1f%s\n" "$pic_name" "$cache_gif_image"
+      printf "%s\x00icon\x1f%s\n" "$relative_path" "$cache_gif_image"
     elif [[ "$pic_name" =~ \.(mp4|mkv|mov|webm|MP4|MKV|MOV|WEBM)$ ]]; then
       cache_preview_image="$HOME/.cache/video_preview/${pic_name}.png"
       if [[ ! -f "$cache_preview_image" ]]; then
         mkdir -p "$HOME/.cache/video_preview"
         ffmpeg -v error -y -i "$pic_path" -ss 00:00:01.000 -vframes 1 "$cache_preview_image"
       fi
-      printf "%s\x00icon\x1f%s\n" "$pic_name" "$cache_preview_image"
+      printf "%s\x00icon\x1f%s\n" "$relative_path" "$cache_preview_image"
     else
-      printf "%s\x00icon\x1f%s\n" "$pic_name" "$pic_path"
+      printf "%s\x00icon\x1f%s\n" "$relative_path" "$pic_path"
     fi
   done
 }
@@ -203,41 +234,43 @@ apply_video_wallpaper() {
   mpvpaper '*' -o "load-scripts=no no-audio --loop" "$video_path" &
 }
 
-# Main function
 main() {
-  choice=$(menu | $rofi_command)
-  choice=$(echo "$choice" | xargs)
-  RANDOM_PIC_NAME=$(echo "$RANDOM_PIC_NAME" | xargs)
+    local current_dir="$wallDIR"
+    
+    while true; do
+        # Munculkan Rofi dengan isi folder saat ini
+        choice=$(list_contents "$current_dir" | $rofi_command)
 
-  if [[ -z "$choice" ]]; then
-    echo "No choice selected. Exiting."
-    exit 0
-  fi
+        # Jika tekan ESC atau klik di luar, keluar
+        if [[ -z "$choice" ]]; then
+            exit 0
+        fi
 
-  # Handle random selection correctly
-  if [[ "$choice" == "$RANDOM_PIC_NAME" ]]; then
-    choice=$(basename "$RANDOM_PIC")
-  fi
+        # Jika memilih ".." (Kembali)
+        if [[ "$choice" == ".." ]]; then
+            current_dir=$(dirname "$current_dir")
+            continue
+        fi
 
-  choice_basename=$(basename "$choice" | sed 's/\(.*\)\.[^.]*$/\1/')
+        # Jika yang dipilih adalah Folder (berakhiran /)
+        if [[ "$choice" == */ ]]; then
+            current_dir="${current_dir}/${choice%/}"
+            continue
+        fi
 
-  # Search for the selected file in the wallpapers directory, including subdirectories
-  selected_file=$(find "$wallDIR" -iname "$choice_basename.*" -print -quit)
+        # Jika sampai sini, berarti yang dipilih adalah FILE
+        selected_file="${current_dir}/${choice}"
+        break
+    done
 
-  if [[ -z "$selected_file" ]]; then
-    echo "File not found. Selected choice: $choice"
-    exit 1
-  fi
-
-  # Modify the Startup_Apps.conf file based on wallpaper type
-  modify_startup_config "$selected_file"
-
-  # **CHECK FIRST** if it's a video or an image **before calling any function**
-  if [[ "$selected_file" =~ \.(mp4|mkv|mov|webm|MP4|MKV|MOV|WEBM)$ ]]; then
-    apply_video_wallpaper "$selected_file"
-  else
-    apply_image_wallpaper "$selected_file"
-  fi
+    # Eksekusi wallpaper yang dipilih
+    modify_startup_config "$selected_file"
+    
+    if [[ "$selected_file" =~ \.(mp4|mkv|mov|webm|MP4|MKV|MOV|WEBM)$ ]]; then
+        apply_video_wallpaper "$selected_file"
+    else
+        apply_image_wallpaper "$selected_file"
+    fi
 }
 
 # Check if rofi is already running

@@ -5,7 +5,7 @@
 COLOR_FOCUS="#{{colors.error.default.hex_stripped}}"
 COLOR_BREAK="#{{colors.tertiary.default.hex_stripped}}"
 COLOR_TEXT="#{{colors.on_background.default.hex_stripped}}"
-COLOR_PAUSED="#{{colors.on_error.default.hex_stripped}}"
+COLOR_PAUSED="#{{colors.error_container.default.hex_stripped}}"
 
 
 COLOR_PRIMARY="{{colors.primary.default.hex}}"

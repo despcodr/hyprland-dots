@@ -1,0 +1,70 @@
+* {
+    /* ---- Primary ---- */
+    primary: rgb({{colors.primary.default.rgb}});
+    on-primary: rgb({{colors.on_primary.default.rgb}});
+    primary-container: rgb({{colors.primary_container.default.rgb}});
+    on-primary-container: rgb({{colors.on_primary_container.default.rgb}});
+
+    /* ---- Secondary ---- */
+    secondary: rgb({{colors.secondary.default.rgb}});
+    on-secondary: rgb({{colors.on_secondary.default.rgb}});
+    secondary-container: rgb({{colors.secondary_container.default.rgb}});
+    on-secondary-container: rgb({{colors.on_secondary_container.default.rgb}});
+
+    /* ---- Tertiary ---- */
+    tertiary: rgb({{colors.tertiary.default.rgb}});
+    on-tertiary: rgb({{colors.on_tertiary.default.rgb}});
+    tertiary-container: rgb({{colors.tertiary_container.default.rgb}});
+    on-tertiary-container: rgb({{colors.on_tertiary_container.default.rgb}});
+
+    /* ---- Error ---- */
+    error: rgb({{colors.error.default.rgb}});
+    on-error: rgb({{colors.on_error.default.rgb}});
+    error-container: rgb({{colors.error_container.default.rgb}});
+    on-error-container: rgb({{colors.on_error_container.default.rgb}});
+
+    /* ---- Background & Surface ---- */
+    background: rgb({{colors.background.default.rgb}});
+    on-background: rgb({{colors.on_background.default.rgb}});
+    surface: rgb({{colors.surface.default.rgb}});
+    on-surface: rgb({{colors.on_surface.default.rgb}});
+    surface-variant: rgb({{colors.surface_variant.default.rgb}});
+    on-surface-variant: rgb({{colors.on_surface_variant.default.rgb}});
+    surface-tint: rgb({{colors.surface_tint.default.rgb}});
+
+    /* ---- Surface Roles (M3) ---- */
+    surface-dim: rgb({{colors.surface_dim.default.rgb}});
+    surface-bright: rgb({{colors.surface_bright.default.rgb}});
+    surface-container-lowest: rgb({{colors.surface_container_lowest.default.rgb}});
+    surface-container-low: rgb({{colors.surface_container_low.default.rgb}});
+    surface-container: rgb({{colors.surface_container.default.rgb}});
+    surface-container-high: rgb({{colors.surface_container_high.default.rgb}});
+    surface-container-highest: rgb({{colors.surface_container_highest.default.rgb}});
+
+    /* ---- Outline & Misc ---- */
+    outline: rgb({{colors.outline.default.rgb}});
+    outline-variant: rgb({{colors.outline_variant.default.rgb}});
+    shadow: rgb({{colors.shadow.default.rgb}});
+    scrim: rgb({{colors.scrim.default.rgb}});
+
+    /* ---- Inverse ---- */
+    inverse-surface: rgb({{colors.inverse_surface.default.rgb}});
+    inverse-on-surface: rgb({{colors.inverse_on_surface.default.rgb}});
+    inverse-primary: rgb({{colors.inverse_primary.default.rgb}});
+
+    /* ---- Fixed Roles ---- */
+    primary-fixed: rgb({{colors.primary_fixed.default.rgb}});
+    primary-fixed-dim: rgb({{colors.primary_fixed_dim.default.rgb}});
+    on-primary-fixed: rgb({{colors.on_primary_fixed.default.rgb}});
+    on-primary-fixed-variant: rgb({{colors.on_primary_fixed_variant.default.rgb}});
+
+    secondary-fixed: rgb({{colors.secondary_fixed.default.rgb}});
+    secondary-fixed-dim: rgb({{colors.secondary_fixed_dim.default.rgb}});
+    on-secondary-fixed: rgb({{colors.on_secondary_fixed.default.rgb}});
+    on-secondary-fixed-variant: rgb({{colors.on_secondary_fixed_variant.default.rgb}});
+
+    tertiary-fixed: rgb({{colors.tertiary_fixed.default.rgb}});
+    tertiary-fixed-dim: rgb({{colors.tertiary_fixed_dim.default.rgb}});
+    on-tertiary-fixed: rgb({{colors.on_tertiary_fixed.default.rgb}});
+    on-tertiary-fixed-variant: rgb({{colors.on_tertiary_fixed_variant.default.rgb}});
+}

@@ -10,7 +10,8 @@
 	//"thermal-zone": 0,
 	"critical-threshold": 63,
 	"format-critical": "{icon} {temperatureC}°C",
-	"format": "{icon} {temperatureC}°C",
+	"format": "TEMP {temperatureC}°C",
+	// "format": "{icon} {temperatureC}°C",
 	"format-icons": [
 		"󰈸"
 	],
@@ -117,7 +118,8 @@
 	// "format": " {:%I:%M %p}", // AM PM format
 	// "format": " {:%H:%M:%S}",// 24H
 	"format": "{:%H:%M}",// 24H
-	"format-alt": " {:L%H:%M   %A, %d %B, %Y  }",
+	"format-alt": "{:%a, %d %b | %H:%M}",
+	// "format": "<span size='small' weight='bold'>{0:%a %d %b %y}</span>, <span size='medium' weight='bold'> {0:%H:%M} </span>",
 	"tooltip-format": "<tt><small>{calendar}</small></tt>",
 	"calendar": {
 		"mode": "year",
@@ -133,6 +135,7 @@
 		}
 	}
 },
+
 
 
 "actions": {
@@ -172,7 +175,8 @@
 },
 
 "cpu": {
-	"format": " {usage}%",
+	// "format": " {usage}%",
+	"format": "CPU {usage}%",
 	"interval": 1,
 	"min-length": 5,
 	"format-alt-click": "click",
@@ -249,7 +253,8 @@
 
 "memory": {
 	"interval": 3,
-	"format": " {used:0.1f}G", // 󰾆
+	// "format": " {used:0.1f}G", // 󰾆
+	"format": "RAM {used:0.1f}G", // 󰾆
 	"format-alt": " {percentage}%",
 	"format-alt-click": "click",
 	"tooltip": true,
@@ -401,8 +406,8 @@
 },
 
 "tray": {
-	"icon-size": 20,
-	"spacing": 4,
+	"icon-size": 18,
+	"spacing": 6
 },
 
 "wireplumber": {

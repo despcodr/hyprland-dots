@@ -111,7 +111,7 @@
 //  NUMBERS and ICONS style
 "hyprland/workspaces#4": {
 	"format": "{name}",
-	"format": " {name} {icon} ",
+	//"format": " {name} {icon} ",
 	//"format": " {icon} ",
 	"show-special": false,
 	"on-click": "activate",
@@ -128,6 +128,83 @@
 		"6": " ",
 		"7": "",
 		"8": " ",
+		"9": "",
+		"10": "10",
+		"focused": "",
+		"default": "",
+	},
+},
+
+"hyprland/workspaces#textfocus": {
+	"format": " {icon} ",
+	//"format": " {name} {icon} ",
+	//"format": " {icon} ",
+	"show-special": false,
+	"on-click": "activate",
+	"on-scroll-up": "hyprctl dispatch workspace e+1",
+	"on-scroll-down": "hyprctl dispatch workspace e-1",
+	"all-outputs": true,
+	"sort-by-number": true,
+	"format-icons": {
+		"1": "Browser",
+		"2": "Code",
+		"3": "Other",
+		"4": " ",
+		"5": " ",
+		"6": " ",
+		"7": "",
+		"8": " ",
+		"9": "",
+		"10": "10",
+		"focused": "",
+		"default": "",
+	},
+},
+
+"hyprland/workspaces#percontext": {
+    "format": " {icon} ",
+    "format-focused": " { {icon} } ",
+    "show-special": false,
+    "on-click": "activate",
+    "all-outputs": true,
+    "sort-by-number": true,
+	"persistent-workspaces": {
+      "*": 3
+	},
+    "format-icons": {
+        "1": "  Web",      
+        "2": "  Code",     
+        "3": "  Misc",     
+        "4": "  File",     
+        "5": "  Term",     
+        "6": "  Music",    
+        "7": "󰏘  Art",      
+        "8": "  Sys",      
+        "9": "  Chat",     
+        "10": " Game",    
+        "default": ""
+    }
+},
+
+"hyprland/workspaces#focus": {
+	"format": "{name}",
+	"format": " {name} {icon} ",
+	//"format": " {icon} ",
+	"show-special": false,
+	"on-click": "activate",
+	"on-scroll-up": "hyprctl dispatch workspace e+1",
+	"on-scroll-down": "hyprctl dispatch workspace e-1",
+	"all-outputs": true,
+	"sort-by-number": true,
+	"format-icons": {
+		"1": "",
+		"2": "",
+		"3": "",
+		"4": "",
+		"5": "",
+		"6": "",
+		"7": "",
+		"8": "",
 		"9": "",
 		"10": "10",
 		"focused": "",
@@ -200,8 +277,10 @@
 		"class<libreoffice-calc>": "󱎏 ",
 		"class<libreoffice-impress>": "󱎐 ",
 		"class<pdf>": "󰈦 ",
+		"class<ONLYOFFICE>": " ",
 		"title<.*LibreOffice.*>": "󰏚 ",
 		"title<.*WPS.*>": "󰏚 ",
+		
 
 
 		"class<krita>": "󰏘 ",
@@ -212,7 +291,7 @@
 		"title<.*reddit.*>": " ",
 
 		"class<firefox|org.mozilla.firefox|librewolf|floorp|mercury-browser|[Cc]achy-browser>": " ",
-		"class<zen>": "󰰷 ",
+		"class<zen|zen-beta>": "󰰷 ",
 		"class<waterfox|waterfox-bin>": " ",
 		"class<microsoft-edge>": " ",
 		"class<Chromium|Thorium|[Cc]hrome>": " ",
@@ -248,7 +327,7 @@
 
 		"class<mpv>": " ",
 		"class<celluloid|Zoom>": " ",
-		"class<Cider>": "󰎆 ",
+		"class<Cider>": "󰎆",
 		"title<.*Picture-in-Picture.*>": " ",
 		"title<.*youtube.*>": " ",
 		"class<vlc>": "󰕼 ",
@@ -269,7 +348,7 @@
 		"class<dev.zed.Zed>": "󰵁",
 		"class<codeblocks>": "󰅩 ",
 		"title<.*github.*>": " ",
-		"class<mousepad>": " ",
+		"class<mousepad|gedit>": " ",
 		"class<libreoffice-writer>": " ",
 		"class<libreoffice-startcenter>": "󰏆 ",
 		"class<libreoffice-calc>": " ",
@@ -288,7 +367,7 @@
 		"class<[Pp]avucontrol|org.pulseaudio.pavucontrol>": "󱡫 ",
 		"class<steam>": " ",
 		"class<thunar|nemo>": "󰝰 ",	
-		"class<Gparted>":"",
+		"class<Gparted>":" ",
 		"class<gimp>": " ",
 		"class<emulator>": "📱 ",
 		"class<android-studio>": " ",
@@ -318,6 +397,170 @@
 		"title<^Wallpapers$>": " ",
 		"title<^Video Wallpapers$>": " ",
 		"title<^qs-wlogout$>": " ",
+		}
+	},
+
+"hyprland/workspaces#rwz": {
+	"disable-scroll": true,
+	"all-outputs": true,
+	"warp-on-scroll": false,
+	"sort-by-number": true,
+	"show-special": false,
+	"on-click": "activate",
+	"on-scroll-up": "hyprctl dispatch workspace e+1",
+	"on-scroll-down": "hyprctl dispatch workspace e-1",
+	// "persistent-workspaces": {
+	// 	"*": 5
+	//   },
+	// "format": "{icon} {windows}",
+	// "format-window-separator": " ",
+
+	"format": "{icon}\n{windows}", // Menggunakan \n agar icon window muncul DI BAWAH nomor workspace
+    "format-window-separator": "\n", // Agar antar icon window juga menumpuk ke bawah
+	// "window-rewrite-default": " ",
+	"window-rewrite-default": "",
+	"window-rewrite": {
+
+		"title<.*write.*>": "󰈙",
+		"class<Postman>": "",
+		"title<.*Postman.*>": "",
+		"class<Godot>": "",
+		"title<.*Godot.*>": "",
+		"class<aseprite>": "󰈀",
+		"title<.*Aseprite.*>": "󰈀",
+
+		// Database Tools
+		"class<dbeaver>": "󰆼",
+		"class<mysql-workbench-bin>": "󰆼",
+		"class<pgadmin4>": "󰆼",
+		"title<.*DBeaver.*>": "󰆼",
+
+		// Office & Document Tools
+		"class<wps>": "󰏚",
+		"class<wpp>": "󱎐",
+		"class<et>": "󱎏",
+		"class<libreoffice-writer>": "󰈙",
+		"class<libreoffice-calc>": "󱎏",
+		"class<libreoffice-impress>": "󱎐",
+		"class<pdf>": "󰈦",
+		"title<.*LibreOffice.*>": "󰏚",
+		"title<.*WPS.*>": "󰏚",
+
+
+		"class<krita>": "󰏘",
+		"class<Pinta>": "🎨",
+		"title<.*Krita.*>": "󰏘",
+		"title<.*Paint.*>": "🎨",
+		"title<.*amazon.*>": "",
+		"title<.*reddit.*>": "",
+
+		"class<firefox|org.mozilla.firefox|librewolf|floorp|mercury-browser|[Cc]achy-browser>": "",
+		"class<zen|zen-beta>": "󰰷",
+		"class<waterfox|waterfox-bin>": "",
+		"class<microsoft-edge>": "",
+		"class<Chromium|Thorium|[Cc]hrome>": "",
+		"class<brave-browser>": "", // 🦁
+		"class<tor browser>": "",
+		"class<firefox-developer-edition>": "🦊",
+
+		"class<kitty|konsole|[Aa]lacritty>": "󰆍", //  atau   󰣇          󰞷  󰆍 󰈺
+		"class<kitty-dropterm>": "",
+		"class<com.mitchellh.ghostty>": "",
+		"class<org.wezfurlong.wezterm>": "",
+		"class<Warp|warp|dev.warp.Warp|warp-terminal>": "󰰭",
+
+		"class<[Tt]hunderbird|[Tt]hunderbird-esr>": "",
+		"class<eu.betterbird.Betterbird>": "",
+		"title<.*gmail.*>": "󰊫",
+
+		"class<[Tt]elegram-desktop|org.telegram.desktop|io.github.tdesktop_x64.TDesktop>": "",
+		"class<discord|discord-canary|[Ww]ebcord|[Vv]esktop|com.discordapp.Discord|dev.vencord.Vesktop>": "",
+		"class<[Ss]ignal|signal-desktop|org.signal.Signal>": "󰍩",
+		"title<.*Signal.*>": "󰍩",
+		"title<.*whatsapp.*>": "",
+		"title<.*zapzap.*>": "",
+		"title<.*messenger.*>": "",
+		"title<.*facebook.*>": "",
+		"title<.*Discord.*>": "",
+
+		"title<.*ChatGPT.*>": "󰚩",
+		"title<.*deepseek.*>": "󰚩",
+		"title<.*qwen.*>": "󰚩",
+		"class<subl>": "󰅳",
+		"class<slack>": "",
+
+		"class<mpv>": "",
+		"class<celluloid|Zoom>": "",
+		"class<Cider>": "󰎆",
+		"title<.*Picture-in-Picture.*>": "",
+		"title<.*youtube.*>": "",
+		"class<vlc>": "󰕼",
+		"class<[Kk]denlive|org.kde.kdenlive>": "🎬",
+		"title<.*Kdenlive.*>": "🎬",
+		"title<.*cmus.*>": "",
+		"class<[Ss]potify>": "",
+		"class<Plex>": "󰚺",
+
+		"class<virt-manager>": "",
+		"class<.virt-manager-wrapped>": "",
+		"class<remote-viewer|virt-viewer>": "",
+		"class<virtualbox manager>": "💽",
+		"title<virtualbox>": "💽",
+		"class<remmina|org.remmina.Remmina>": "🖥️",
+
+		"class<VSCode|code|code-url-handler|code-oss|codium|codium-url-handler|VSCodium>": "󰨞",
+		"class<dev.zed.Zed>": "󰵁",
+		"class<codeblocks>": "󰅩",
+		"title<.*github.*>": "",
+		"class<mousepad|gedit>": "",
+		"class<libreoffice-writer>": "",
+		"class<libreoffice-startcenter>": "󰏆",
+		"class<libreoffice-calc>": "",
+		"title<.*nvim ~.*>": "",
+		"title<.*vim.*>": "",
+		"title<.*nvim.*>": "",
+		"title<.*figma.*>": "",
+		"title<.*jira.*>": "",
+		"class<jetbrains-idea>": "",
+
+		"class<obs|com.obsproject.Studio>": "",
+
+		"class<polkit-gnome-authentication-agent-1>": "󰒃",
+		"class<nwg-look>": "",
+		"class<nwg-displays>": "",
+		"class<[Pp]avucontrol|org.pulseaudio.pavucontrol>": "󱡫",
+		"class<steam>": "",
+		"class<thunar|nemo>": "󰝰",	
+		"class<Gparted>":"",
+		"class<gimp>": "",
+		"class<emulator>": "📱",
+		"class<android-studio>": "",
+		"class<org.pipewire.Helvum>": "󰓃",
+		"class<localsend>":"",
+		"class<PrusaSlicer|UltiMaker-Cura|OrcaSlicer>": "󰹛",
+
+		"class<io.github.kolunmi.Bazaar>": "",
+		"title<^Bazaar$>": "",
+
+		"class<com.gabm.satty>": "",
+		"title<^satty$>": "",
+
+		"class<[Bb]ox[Bb]uddy|io.github.dvlv.boxbuddy|io.github.dvlv.BoxBuddy>": "",
+		"title<.*BoxBuddy.*>": "",
+
+		"title<Hyprland Keybinds>": "",
+		"title<Niri Keybinds>": "",
+		"title<BSPWM Keybinds>": "",
+		"title<DWM Keybinds>": "",
+		"title<Emacs Leader Keybinds>": "",
+		"title<Kitty Configuration>": "",
+		"title<WezTerm Configuration>": "",
+		"title<Yazi Configuration>": "",
+		"title<Cheatsheets Viewer>": "",
+		"title<Documentation Viewer>": "",
+		"title<^Wallpapers$>": "",
+		"title<^Video Wallpapers$>": "",
+		"title<^qs-wlogout$>": "",
 		}
 	},
 }

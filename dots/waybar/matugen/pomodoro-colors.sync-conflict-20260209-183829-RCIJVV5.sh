@@ -1,0 +1,15 @@
+#!/bin/bash
+# Matugen generated colors for Pomodoro
+
+# Variabel Pomodoro
+COLOR_FOCUS="#ffb4ab"
+COLOR_BREAK="#a0d0ca"
+COLOR_TEXT="#e2e3d8"
+COLOR_PAUSED="#690005"
+
+
+COLOR_PRIMARY="#b4d087"
+COLOR_ON_PRIMARY="#223600"
+COLOR_PRIMARY_CONTAINER="#374d13"
+COLOR_ON_PRIMARY_CONTAINER="#d0eda1"
+COLOR_BACKGROUND="#12140e"
