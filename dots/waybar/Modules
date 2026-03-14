@@ -9,7 +9,9 @@
 	],
 	//"thermal-zone": 0,
 	"critical-threshold": 63,
-	"format-critical": "{icon} {temperatureC}°C",
+	"format-critical": "TEMP {temperatureC}°C",
+	"format-warning": "TEMP {temperatureC}°C",
+	"warning-threshold": 55,
 	"format": "TEMP {temperatureC}°C",
 	// "format": "{icon} {temperatureC}°C",
 	"format-icons": [
@@ -64,20 +66,22 @@
 		"warning": 30,
 		"critical": 15
 	},
-	"format": "{icon} {capacity}%",
-	"format-charging": " {capacity}%",
-	"format-plugged": "󱘖 {capacity}%",
-	"format-alt-click": "click",
+	// "format": "<span size='11pt' foreground='#ffffff'>{icon}</span><span size='8pt' foreground='#ffffff'>{capacity}</span>",
+	"format": "<span size='11pt' foreground='#ffffff'>{icon}</span>",
+	"format-charging": "<span size='11pt' foreground='#ffffff'>{icon}</span>󱐋",
+	"format-warning": "<span size='11pt' foreground='#E9DB5D'>{icon}</span>",
+	"format-critical": "<span size='11pt' foreground='#ffb4ab'>{icon}</span>",
+	"format-plugged": "",
 	"format-full": "{icon} Full",
-	"format-alt": "{icon} {time}",
+	"format-alt-click": "click",
+	"format-alt": "<span size='11pt' foreground='#ffffff'>{icon}</span> {capacity}%, {time}",
 	"format-icons": [
 		"󰂎", "󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"
+		// " ", " ", " ", " ", " ", " ", " ", " ", " ", " ", " "
 	],
 	"format-time": "{H}h {M}min",
 	"tooltip": true,
 	"tooltip-format": "{timeTo} {power}w",
-	"on-click-middle": "$HOME/.config/hypr/scripts/ChangeBlur.sh",
-	"on-click-right": "$HOME/.config/hypr/scripts/Wlogout.sh",
 },
 
 "bluetooth": {
@@ -117,8 +121,8 @@
 	"interval": 1,
 	// "format": " {:%I:%M %p}", // AM PM format
 	// "format": " {:%H:%M:%S}",// 24H
-	"format": "{:%H:%M}",// 24H
-	"format-alt": "{:%a, %d %b | %H:%M}",
+	"format-alt": "{:%H:%M}",// 24H 󰃮 󰸘,
+	"format": "{:%H:%M, 󰃮 %b %d}",
 	// "format": "<span size='small' weight='bold'>{0:%a %d %b %y}</span>, <span size='medium' weight='bold'> {0:%H:%M} </span>",
 	"tooltip-format": "<tt><small>{calendar}</small></tt>",
 	"calendar": {
@@ -233,8 +237,8 @@
 	"tooltip-format-deactivated": "Idle_inhibitor not active",
 	"format": "{icon} ",
 	"format-icons": {
-		"activated": " ",
-		"deactivated": " ",
+		"activated": "",
+		"deactivated": "",
 	}
 },
 
@@ -395,8 +399,8 @@
 
 "pulseaudio#microphone": {
 	"format": "{format_source}",
-	"format-source": " {volume}%",
-	"format-source-muted": "",
+	"format-source": " {volume}%", //   󰍬
+	"format-source-muted": " ",
 	"on-click": "$HOME/.config/hypr/scripts/Volume.sh --toggle-mic",
 	"on-click-right": "pavucontrol -t 4",
 	"on-scroll-up": "$HOME/.config/hypr/scripts/Volume.sh --mic-inc",

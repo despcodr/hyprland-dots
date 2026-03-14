@@ -4,37 +4,37 @@
  */
 
 /* --- Primary Accent Colors --- */
-@define-color accent_color          #234165;
-@define-color accent_fg_color       #001c39;
+@define-color accent_color          #589bb8;
+@define-color accent_fg_color       #001f2a;
 @define-color accent_bg_color       @accent_color;
 
 /* --- Main Window & Surfaces --- */
-@define-color window_bg_color       #111318;
-@define-color window_fg_color       #e1e2e8;
-@define-color view_bg_color         #111318;
-@define-color view_fg_color         #e1e2e8;
+@define-color window_bg_color       #0f1417;
+@define-color window_fg_color       #dfe3e7;
+@define-color view_bg_color         #0f1417;
+@define-color view_fg_color         #dfe3e7;
 
 /* --- Header & Popovers --- */
-@define-color headerbar_bg_color    #111318;
-@define-color headerbar_fg_color    #e1e2e8;
-@define-color popover_bg_color      #272a2f;
-@define-color popover_fg_color      #e1e2e8;
+@define-color headerbar_bg_color    #0f1417;
+@define-color headerbar_fg_color    #dfe3e7;
+@define-color popover_bg_color      #262b2e;
+@define-color popover_fg_color      #dfe3e7;
 
 /* --- Cards & Dialogs --- */
-@define-color card_bg_color         #191c20;
-@define-color card_fg_color         #e1e2e8;
+@define-color card_bg_color         #171c1f;
+@define-color card_fg_color         #dfe3e7;
 @define-color dialog_bg_color       @popover_bg_color;
 @define-color dialog_fg_color       @popover_fg_color;
 
 /* --- Sidebar --- */
-@define-color sidebar_bg_color      #0c0e13;
-@define-color sidebar_fg_color      #c3c6cf;
-@define-color sidebar_border_color  #43474e;
+@define-color sidebar_bg_color      #0a0f11;
+@define-color sidebar_fg_color      #c0c8cd;
+@define-color sidebar_border_color  #40484c;
 @define-color sidebar_backdrop_color @sidebar_bg_color;
 
 /* --- Feedback & States (Optional but Recommended) --- */
 @define-color error_color           #ffb4ab;
 @define-color warning_color         #93000a;
-@define-color success_color         #a4c9fe; /* Atau sesuaikan manual */
+@define-color success_color         #8bd0ef; /* Atau sesuaikan manual */
 @define-color destructive_bg_color  #ffb4ab;
 @define-color destructive_fg_color  #690005;

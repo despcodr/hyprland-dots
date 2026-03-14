@@ -1,0 +1,55 @@
+  {
+  "include": [
+    "$HOME/.config/waybar/Modules",
+    "$HOME/.config/waybar/ModulesWorkspaces",
+    "$HOME/.config/waybar/ModulesCustom",
+    "$HOME/.config/waybar/ModulesGroups",
+    "$HOME/.config/waybar/UserModules"
+  ],
+  "layer": "top",
+  "position": "top",
+  "exclusive": true,
+  "passthrough": false,
+  "fixed-center": false,
+  "spacing": 0,
+  "margin-top": 9,
+  "margin-bottom": 0,
+  "margin-left": 9,
+  "margin-right": 9,
+
+  // "modules-center": [
+    
+  // ],
+  "modules-right": [
+    "hyprland/workspaces#numbers",
+    "group/pomodoro",
+    
+    // "custom/separator#blank_2",
+    "mpris",
+    // "group/music",
+    "custom/cava_mviz",
+    "pulseaudio",
+    "pulseaudio#microphone",
+    // "custom/separator#blank",
+    "keyboard-state",
+    "tray",
+    "idle_inhibitor",
+    "battery",
+    "custom/swaync",
+    "clock#ahr"
+  ],
+  // "modules-center": [
+    // ],
+    
+    "modules-left": [
+    "custom/power",
+    "custom/uptime",
+    "cpu",
+    "temperature",
+    "memory",
+    "group/network"
+  ]
+
+}
+
+

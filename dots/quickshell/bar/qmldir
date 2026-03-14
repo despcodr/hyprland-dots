@@ -1,0 +1,13 @@
+module bar
+
+Bar 1.0 Bar.qml
+LeftIsland 1.0 LeftIsland.qml
+RightIsland 1.0 RightIsland.qml
+WorkspaceWidget 1.0 WorkspaceWidget.qml
+ClockWidget 1.0 ClockWidget.qml
+VolumeWidget 1.0 VolumeWidget.qml
+TrayWidget 1.0 TrayWidget.qml
+TrayItem 1.0 TrayItem.qml
+NotifWidget 1.0 NotifWidget.qml
+PowerWidget 1.0 PowerWidget.qml
+SessionMenuItem 1.0 SessionMenuItem.qml

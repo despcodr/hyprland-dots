@@ -1,0 +1,6 @@
+module services
+
+singleton GlobalStates 1.0 GlobalStates.qml
+singleton DateTime 1.0 DateTime.qml
+singleton Audio 1.0 Audio.qml
+singleton Notifications 1.0 Notifications.qml

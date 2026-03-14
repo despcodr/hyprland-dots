@@ -48,7 +48,7 @@ window#waybar {
 }
 
 
-window#waybar.bottom .modules-center {
+window#waybar .modules-center {
     background: alpha(@surface, 0.81);
     /* background: @background-primary ; */
     color: @text;
@@ -59,7 +59,7 @@ window#waybar.bottom .modules-center {
 
 
 
-window#waybar.bottom .modules-right {
+window#waybar .modules-right {
     background: alpha(@surface, 0.81);
     /* background: @background-primary ; */
     color: @text;
@@ -202,18 +202,18 @@ window#waybar.bottom .modules-right {
     color: @text;
     
     padding: 0 9px;
-	font-size: 14px;
+	/* font-size: 14px; */
     /* margin-right: 6px; */
     /* margin: 0 9px 0 0;  */
-     /* margin: 5px 4px; */
+    /* margin: 5px 4px; */
 }
 
 #battery {
     color: @text;
     
-    padding: 0 9px;
-	font-size: 14px;
-    margin-right: 6px;
+    padding: 0 4px;
+	/* font-size: 15px; */
+    /* margin-right: 6px; */
     /* margin: 0 9px 0 0;  */
      /* margin: 5px 4px; */
 }
@@ -225,7 +225,8 @@ window#waybar.bottom .modules-right {
 #custom-uptime {
     color: @text;
     /* margin: 0 9px 0 0; */
-    padding: 0 9px ;
+    padding: 0 3px ;
+    margin-right: 6px;
      /* margin: 5px 4px; */
 }
  

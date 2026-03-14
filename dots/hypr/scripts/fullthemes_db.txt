@@ -1,0 +1,10 @@
+# FullThemes Database
+# Format: hypr_theme_name|waybar_theme_name
+# Pastikan nama EXACT sama dengan folder di ~/.config/hypr/themes dan ~/.config/waybar/themes
+
+MaterialUI|Sharland (Transparent) v3
+MaterialUI|Sharland (Full Lenght White Accent) v2
+MaterialUI (No Gap)|Sharland (Full Lenght) v1
+MaterialUI (copy 1)|Sharland (Solid) v1
+MaterialUI (copy 1) (copy 1)|Sharland (Transparent) v3
+Pixel|Sharland (Transparent) v3 (white accent)

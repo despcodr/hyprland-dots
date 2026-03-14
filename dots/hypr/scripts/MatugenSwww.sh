@@ -49,7 +49,7 @@ ln -sf "$wallpaper_path" "$rofi_link" || true
 mkdir -p "$(dirname "$wallpaper_current")"
 cp -f "$wallpaper_path" "$wallpaper_current" || true
 
+# Run Matugen with color picker
+# Use the new MatugenColorPicker helper script
+"$HOME/.config/hypr/scripts/MatugenColorPicker.sh" "$wallpaper_path"
 
-matugen image "$wallpaper_path" -t scheme-tonal-spot -m dark
-# matugen image "$wallpaper_path" -t scheme-fidelity -m dark
-# matugen image "$wallpaper_path" -t scheme-monochrome -m dark

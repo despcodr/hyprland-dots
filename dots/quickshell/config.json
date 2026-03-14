@@ -1,0 +1,9 @@
+{
+    "$schema": "https://quickshell.outfoxxed.me/config-schema.json",
+    "bar": {
+        "height": 44,
+        "workspaceLabels": ["A", "B", "C", "D", "E", "F", "G", "H", "I", "J"],
+        "totalWorkspaces": 10,
+        "accentColor": "#8b60d6"
+    }
+}

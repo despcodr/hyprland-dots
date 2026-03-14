@@ -70,7 +70,7 @@
 },
 
 "custom/power": {
-	"format": " ⏻ ", //⏻
+	"format": " ⏻ ", //⏻  ⏼  󰐥 
 	// "format": "<img src='/home/sharland/Downloads/power-button-svgrepo-com.svg' />",
 	// "format": " ",
 	"on-click": "$HOME/.config/hypr/scripts/Wlogout.sh",
@@ -84,7 +84,8 @@
 "custom/swaync": {
 	"tooltip": true,
 	"tooltip-format": "Left Click: Launch Notification Center\nRight Click: Do not Disturb",
-	"format": "{} {icon} ",
+	"format": "{} <span size='11pt'>{icon} </span>",
+	// "format": "{} {icon}",
 	"format-icons": {
 		"notification": "<span foreground='red'><sup></sup></span>",
 		"none": "",
@@ -167,7 +168,7 @@
 },
 
 "custom/pomodoro_timer": {
-    "format": " {}",
+    "format": "{}",
     "exec": "$HOME/.config/waybar/waybar_scripts/pomodoro.sh update",
     "return-type": "json",
     "interval": 1,
@@ -179,7 +180,7 @@
 },
 
 "custom/pomodoro_task": {
-    "format": " {}",
+    "format": "{}",
     "exec": "$HOME/.config/waybar/waybar_scripts/pomodoro.sh update task",
     "return-type": "json",
     "interval": 1,

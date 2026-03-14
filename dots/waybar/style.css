@@ -1,24 +1,18 @@
 /* ================================================== */
-/* 🎧 LO-FI VIBES WAYBAR - FULL CONFIG               */
-/* Palette: Matugen, Dark */
+/* 🎧 LO-FI VIBES WAYBAR — ISLAND STYLE v5           */
+/* Palette: Matugen Dark                              */
 /* ================================================== */
 
 @import '../../.config/waybar/matugen/waybar-colors.css';
 
-/* ---------- COLORS ---------- */
+/* ---------- TOKENS ---------- */
 
-@define-color bar-bg rgba(0,0,0,0);
-
-@define-color background-primary alpha(@surface, 0.81); 
-@define-color text @on_background;
-/* @define-color text #fff; */
-
-@define-color bg-active @primary;   
-/* @define-color bg-active @on_background; */  
-@define-color color-alt1 @inverse_surface;  
-@define-color color-alt2 @surface_tint;  
-@define-color color-alt3 @on_background;  
-
+@define-color island-bg    alpha(@surface_container, 0.88);
+@define-color island-border alpha(@outline_variant, 1);
+@define-color text          @on_surface;
+@define-color background-primary alpha(@surface, 0.81);
+@define-color bg-active     @primary;
+@define-color color-alt1    @inverse_surface;
 
 
 /* ---------- GLOBAL ---------- */
@@ -26,241 +20,345 @@
 * {
     border: none;
     outline: none;
-  /*  font-family: "JetBrainsMono Nerd Font", "Inter"; */
-    font-family: "Google Sans Flex","JetBrains Mono NF", "Font Awesome 7 Free";
+    font-family: "Google Sans Flex", "JetBrains Mono NF", "Font Awesome 7 Free";
     font-size: 13px;
     font-weight: bold;
-letter-spacing: 0.5px;
+    letter-spacing: 0.5px;
+    min-height: 0;
 }
 
 
 /* ---------- WAYBAR WINDOW ---------- */
 
 window#waybar {
-    /* background: alpha(@surface, 0.81); ; */
     background: transparent;
-    min-height: 36px;
-    /* border-radius: 12px; */
-    border-radius: 27px;
-    /* box-shadow: 0 0 15px rgba(0,0,0,0.9); */
-    
-    
+}
+
+window#waybar .modules-left,
+window#waybar .modules-center,
+window#waybar .modules-right {
+    background: transparent;
+    padding: 0 4px;
 }
 
 
-window#waybar.bottom .modules-center {
-    background: alpha(@surface, 0.81);
-    /* background: @background-primary ; */
-    color: @text;
-    /* margin: 0 9px 0 0; */
-    padding: 0 9px;
-    border-radius: 27px;
-}
+/* ---------- ISLAND BASE (shared geometry) ---------- */
+/* padding: 3px 10px  → vertical ≈ 6px + font ≈ 16px = ~22px content
+   margin: 4px 3px    → each island floats with gap                  */
 
 
-
-window#waybar.bottom .modules-right {
-    background: alpha(@surface, 0.81);
-    /* background: @background-primary ; */
-    color: @text;
-    /* margin: 0 9px 0 0; */
-    padding: 0 9px;
-    border-radius: 27px;
-}
-/* #custom-separator.blank_2 {
-    min-width: 36px;
-    
-} */
-
-
-/* #workspaces {
-    color: @text;
-    margin: 0 9px;  
-    background: alpha(@surface, 0.81); ;
-    
-    margin: 5px 9px;
-    
-} */
+/* ---------- WORKSPACES ---------- */
 
 #workspaces {
-    background: alpha(@surface, 0.81); ;
-    /* background: @background-primary; */
-    color: @text;
-    /* margin: 0 9px;   */
-    padding: 4px 6px;
-    border-radius: 27px;
+    /* background: @island-bg; */
+    /* border: 1px solid @island-border; */
+    border-radius: 15px;
+    /* margin: 4px 3px; */
+    padding: 3px 4px;
+    /* box-shadow: 0 2px 8px alpha(@scrim, 0.35); */
 }
 
 #workspaces button {
+    background: @island-bg;
+    margin: 0 2px;
     color: @text;
-    padding: 0 5px;
-    transition: all 0.5s ease;
+    padding: 0 6px;
+    border-radius: 15px;
+    /* min-height: 22px; */
+    transition: all 0.3s ease;
 }
 
 #workspaces button.active {
-    background: alpha(@bg-active, 1);
-    color: @background-primary;
-    min-width: 27px;
-    border-radius: 27px;
+    background: @primary;
+    color: @on_primary;
+    min-width: 30px;
+    border-radius: 15px;
+    box-shadow: 0 0 8px alpha(@primary, 0.45);
 }
 
 #workspaces button.urgent {
-    background: @color-alt1;
-    color: @text;
+    background: @error_container;
+    color: @error;
 }
 
 #workspaces button:hover {
-    background: rgba(255,255,255,0.3);
+    background: alpha(@primary, 0.54);
+    color: @primary;
 }
 
 
-#custom-pomodoro_timer, #custom-pomodoro_task  {
-    margin: 6px 0;
-    border-radius: 0px;
-    padding: 0 0 0 0px;
-    /* background: alpha(@backround-alt, 0.81); */
-    color: @text;
+/* ---------- POMODORO ---------- */
+
+#custom-pomodoro_task {
+    background: @island-bg;
+    /* border: 1px solid @island-border; */
+    border-radius: 12px;
+    color: @tertiary;
+    margin: 4px 3px;
+    padding: 3px 10px;
+    min-height: 22px;
+    box-shadow: 0 2px 8px alpha(@scrim, 0.35);
 }
 
 #custom-pomodoro_timer {
-    border-radius: 0 7px  7px 0;
-    padding: 0 11px 0 0px;
-
+    background: @island-bg;
+    /* border: 1px solid alpha(@primary, 0.3); */
+    border-radius: 12px;
+    color: @primary;
+    margin: 4px 3px;
+    padding: 3px 10px;
+    min-height: 22px;
+    box-shadow: 0 2px 8px alpha(@scrim, 0.35);
 }
 
 
-/* ---------- MINIMALIST BLACK TEXT MODULES ---------- */
-/* Tanpa background, teks hitam pekat, tanpa border */
+/* ---------- SYSTEM STATS ---------- */
 
 #cpu,
 #memory,
 #temperature,
-#custom-network_usage
-{
-    background: transparent;
-    color: @text;
-    border: none;
-    border-bottom: none;
+#custom-network_usage,
+#network .speed {
+    background: @island-bg;
+    /* border: 1px solid @island-border; */
+    border-radius: 12px;
     font-weight: 800;
-    padding: 0 9px;
+    padding: 3px 10px;
+    margin: 4px 2px;
+    min-height: 22px;
+    box-shadow: 0 2px 8px alpha(@scrim, 0.35);
 }
 
+#cpu              { color: @primary;          border-color: alpha(@primary, 0.25); }
+#memory           { color: @secondary;         border-color: alpha(@secondary, 0.25); }
+#temperature      { color: @tertiary;          border-color: alpha(@tertiary, 0.25); }
+#custom-network_usage { color: @text; }
+#network .speed { color: @text; }
+
+/* #temperature.warning { color: @tertiary; border-color: alpha(@tertiary, 0.35); } */
+#temperature.critical { color: @error; border-color: alpha(@error, 0.4); animation: pulse 1.5s ease infinite; }
+/* #cpu.high { color: @error; border-color: alpha(@error, 0.4); animation: pulse 1.5s ease infinite; }
+#memory.high { color: @error; border-color: alpha(@error, 0.4); animation: pulse 1.5s ease infinite; } */
 
 
-
+/* ---------- UTILITY ICONS ---------- */
 
 #custom-swaync,
 #custom-multi-clock,
-#keyboard-state,
 #custom-hyprpicker,
-#idle_inhibitor
-{
-    /* background: alpha(@primary, 1); */
+#idle_inhibitor {
+    background: @island-bg;
+    /* border: 1px solid @island-border; */
+    border-radius: 12px;
     color: @text;
-    
-    border: none;
-    border-bottom: none;
-    font-weight: 800;
-    margin: 6px 0;
-    padding: 0 2px;
-   
+    margin: 4px 2px;
+    padding: 3px 8px;
+    min-height: 22px;
+    box-shadow: 0 2px 8px alpha(@scrim, 0.35);
 }
 
-
-
-
-#custom-playerctl,
-#pulseaudio {
-    color: @text;
-    padding: 0px 9px;
-    /* font-size: 13px; */
-}
-#custom-cava_mviz {
-	padding: 0px 6px 0 0px;
+#idle_inhibitor.activated {
+    color: @error;
+    background: alpha(@error_container, 0.55);
+    border-color: alpha(@error, 0.4);
 }
 
-
-
-/* #pulseaudio.muted {
-    color: #666666;
+/* #custom-swaync:hover {
+    background: alpha(@secondary, 0.18);
+    color: @primary;
 } */
 
 
-#tray {
-    /* background: #834006 ;
-    color: @text; */
-    color: @text;
-    /* margin: 0 9px 0 0; */
-    /* padding: 0 0 0 15px; */
-     /* margin: 5px 4px 5px 8px; */
-    padding: 0 3px;
+/* ---------- MEDIA / AUDIO ---------- */
 
-
+#mpris {
+    background: @island-bg;
+    /* border: 1px solid alpha(@tertiary, 0.3); */
+    border-radius: 12px;
+    color: @tertiary;
+    padding: 3px 10px;
+    margin: 4px 2px;
+    min-height: 22px;
+    box-shadow: 0 2px 8px alpha(@scrim, 0.35);
 }
+
+/* ---------- STATUS MODULES ---------- */
+
+#pulseaudio,
+#microphone,
+#keyboard-state,
+#battery {
+    background: @island-bg;
+    /* border: 1px solid alpha(@secondary, 0.3); */
+    border-radius: 12px;
+    color: @text;
+    padding: 3px 10px;
+    margin: 4px 2px;
+    min-height: 22px;
+    box-shadow: 0 2px 8px alpha(@scrim, 0.35);
+}
+
+#keyboard-state { color: @text; border-color: @island-border; }
+
+#custom-cava_mviz {
+    background: @island-bg;
+    /* border: 1px solid alpha(@primary, 0.2); */
+    border-radius: 12px;
+    color: alpha(@primary, 0.85);
+    padding: 3px 8px;
+    margin: 4px 2px;
+    min-height: 22px;
+    box-shadow: 0 2px 8px alpha(@scrim, 0.35);
+}
+
+
+/* ---------- TRAY ---------- */
+
+#tray {
+    background: transparent;
+    /* padding: 3px 4px; */
+    margin: 4px 2px;
+    min-height: 22px;
+}
+
+#tray widget {
+    padding: 0 2px;
+}
+
+#tray widget>image {
+    background: @island-bg;
+    /* border: 1px solid alpha(@secondary, 0.3); */
+    border-radius: 12px;
+    padding: 3px 6px;
+    min-height: 16px;
+    transition: all 0.25s ease;
+}
+
+#tray widget>image:hover {
+    background: @surface_container_high;
+    border-color: alpha(@secondary, 0.6);
+}
+
+#tray > .passive { opacity: 0.55; }
+
+#tray > .active image {
+    background: alpha(@island-bg, 1);
+    border-color: alpha(@primary, 0.5);
+}
+
+#tray > .needs-attention image {
+    background: @error_container;
+    border-color: @error;
+    animation: pulse 1.2s ease infinite;
+}
+
+
+/* ---------- CLOCK ---------- */
 
 #clock {
-    color: @text;
-    
-    padding: 0 9px;
-	font-size: 14px;
-    /* margin-right: 6px; */
-    /* margin: 0 9px 0 0;  */
-     /* margin: 5px 4px; */
-}
-
-#battery {
-    color: @text;
-    
-    padding: 0 9px;
-	font-size: 14px;
-    margin-right: 6px;
-    /* margin: 0 9px 0 0;  */
-     /* margin: 5px 4px; */
+    background: @island-bg;
+    /* border: 1px solid alpha(@primary, 0.3); */
+    border-radius: 12px;
+    color: @primary_fixed;
+    padding: 3px 12px;
+    margin: 4px 3px;
+    min-height: 22px;
+    box-shadow: 0 2px 10px alpha(@primary, 0.2);
+    font-size: 14px;
 }
 
 
+/* ---------- BATTERY STATES ---------- */
+
+#battery.charging {
+    color: @primary;
+    border-color: alpha(@primary, 0.35);
+    box-shadow: 0 2px 10px alpha(@primary, 0.25);
+}
+
+#battery.warning:not(.charging) {
+    color: @tertiary;
+    border-color: alpha(@tertiary, 0.35);
+}
+
+#battery.critical:not(.charging) {
+    color: @error;
+    border-color: alpha(@error, 0.4);
+    animation: pulse 1.5s ease infinite;
+}
 
 
+/* ---------- UPTIME ---------- */
 
 #custom-uptime {
+    background: @island-bg;
+    /* border: 1px solid @island-border; */
+    border-radius: 12px;
     color: @text;
-    /* margin: 0 9px 0 0; */
-    padding: 0 9px ;
-     /* margin: 5px 4px; */
+    padding: 3px 10px;
+    margin: 4px 2px;
+    min-height: 22px;
+    box-shadow: 0 2px 8px alpha(@scrim, 0.35);
 }
- 
 
-#custom-power, #custom-next, #custom-prev {
 
-    background: @bg-active; ;
-    color: @background-primary;
-    /* padding: 6px 9px 6px 6px; */
+/* ---------- POWER / CONTROLS ---------- */
+
+#custom-power {
+    background: @primary;
+    border-radius: 12px;
+    color: @on_primary;
+    /* padding: 3px 12px; */
+    margin: 4px 3px;
     padding: 3px 6px 3px 3px;
-    margin: 6px 0;
-    /* margin: 0 0 2px 0; */
-    border-radius: 15px;
+    /* margin: 6px 0; */
+    min-height: 22px;
+    box-shadow: 0 2px 10px alpha(@primary, 0.45);
+    transition: all 0.25s ease;
+
+}
+
+#custom-power:hover {
+    background: @primary_fixed;
+    box-shadow: 0 2px 14px alpha(@primary, 0.65);
+}
+
+#custom-next,
+#custom-prev {
+    background: alpha(@secondary_container, 0.8);
+    /* border: 1px solid @island-border; */
+    border-radius: 12px;
+    color: @on_secondary_container;
+    padding: 3px 8px;
+    margin: 4px 2px;
+    min-height: 22px;
+    box-shadow: 0 2px 8px alpha(@scrim, 0.35);
 }
 
 
+/* ---------- ANIMATIONS ---------- */
 
 
 
-/* ---------- SEPARATORS & MISC ---------- */
+
+/* ---------- SEPARATOR ---------- */
 
 #custom-separator#blank {
     background: transparent;
     color: transparent;
     border: none;
     margin: 0;
-    padding: 0 10px;
+    padding: 0 6px;
 }
 
 
 /* ---------- TOOLTIP ---------- */
 
 tooltip {
-    color: @text-white;
-    border: 1px solid @mustard;
-    
-    padding: 8px;
+    background: @surface_container_high;
+    color: @on_surface;
+    /* border: 1px solid @outline_variant; */
+    border-radius: 10px;
+    padding: 8px 12px;
+    box-shadow: 0 4px 14px alpha(@scrim, 0.45);
 }

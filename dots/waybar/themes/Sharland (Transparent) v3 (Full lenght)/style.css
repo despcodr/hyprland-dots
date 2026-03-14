@@ -37,11 +37,10 @@ letter-spacing: 0.5px;
 /* ---------- WAYBAR WINDOW ---------- */
 
 window#waybar {
-    /* background: alpha(@surface, 0.63); ; */
-    background: transparent;
+    background: alpha(@surface, 0.81);
     min-height: 36px;
-    /* border-radius: 12px; */
-    border-radius: 21px;
+    
+    
     /* box-shadow: 0 0 15px rgba(0,0,0,0.9); */
     
     
@@ -49,25 +48,25 @@ window#waybar {
 
 
 window#waybar.bottom .modules-center {
-    border-radius: 27px;
-    background: alpha(@surface, 0.63);
+    
+    /* background: alpha(@surface, 0.63); */
     /* background: @background-primary ; */
     color: @text;
     /* margin: 0 9px 0 0; */
     padding: 0 9px;
-    border-radius: 27px;
+    
 }
 
 
 
 window#waybar.bottom .modules-right {
-    border-radius: 27px;
-    background: alpha(@surface, 0.63);
+    
+    /* background: alpha(@surface, 0.63); */
     /* background: @background-primary ; */
     color: @text;
     /* margin: 0 9px 0 0; */
     padding: 0 9px;
-    border-radius: 27px;
+    
 }
 /* #custom-separator.blank_2 {
     min-width: 36px;
@@ -85,12 +84,12 @@ window#waybar.bottom .modules-right {
 } */
 
 #workspaces {
-    background: alpha(@surface, 0.63); ;
+    /* background: alpha(@surface, 0.63); ; */
     /* background: @background-primary; */
     color: @text;
     /* margin: 0 9px;   */
     padding: 4px 10px;
-    border-radius: 21px;
+    
 }
 
 #workspaces button {
@@ -103,7 +102,7 @@ window#waybar.bottom .modules-right {
     background: alpha(@bg-active, 1);
     color: @background-primary;
     min-width: 27px;
-    border-radius: 21px;
+    
 }
 
 #workspaces button.urgent {
@@ -118,14 +117,14 @@ window#waybar.bottom .modules-right {
 
 #custom-pomodoro_timer, #custom-pomodoro_task  {
     margin: 6px 0;
-    border-radius: 0px;
+    
     padding: 0 0 0 0px;
     /* background: alpha(@backround-alt, 0.81); */
     color: @text;
 }
 
 #custom-pomodoro_timer {
-    border-radius: 0 7px  7px 0;
+    
     padding: 0 11px 0 0px;
 
 }
@@ -205,7 +204,7 @@ window#waybar.bottom .modules-right {
     
     padding: 0 9px;
 	font-size: 14px;
-    /* margin-right: 6px; */
+    margin-right: 3px;
     /* margin: 0 9px 0 0;  */
      /* margin: 5px 4px; */
 }
@@ -213,11 +212,10 @@ window#waybar.bottom .modules-right {
 #battery {
     color: @text;
     
-    padding: 0 9px;
-	font-size: 14px;
-    margin-right: 6px;
+    padding: 0 3px;
+    /* margin-right: 6px; */
     /* margin: 0 9px 0 0;  */
-     /* margin: 5px 4px; */
+    /* margin: 5px 4px; */
 }
 
 
@@ -226,6 +224,7 @@ window#waybar.bottom .modules-right {
 
 #custom-uptime {
     color: @text;
+    margin-right: 3px;
     /* margin: 0 9px 0 0; */
     padding: 0 15px ;
      /* margin: 5px 4px; */
@@ -239,8 +238,9 @@ window#waybar.bottom .modules-right {
     /* padding: 6px 9px 6px 6px; */
     padding: 3px 6px 3px 3px;
     margin: 6px 0;
+    border-radius: 9px;
     /* margin: 0 0 2px 0; */
-    border-radius: 15px;
+    
 }
 
 

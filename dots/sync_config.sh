@@ -6,7 +6,7 @@ TARGET_DIR="$HOME/Sharkart/Despcodr Project/hyprland-dots/dots"
 # Daftar folder yang mau disinkronisasi
 folders=(
     "cava" "fastfetch" "gtk-3.0" "hypr" "kitty" 
-    "matugen" "rofi" "swappy" "swaync" "waybar" "wlogout"
+    "matugen" "rofi" "swappy" "swaync" "waybar" "wlogout" "quickshell"
 )
 
 echo "🔄 Syncing configs from ~/.config to dots..."

@@ -21,6 +21,7 @@
   "modules-left": [
     // "group/monitor_pc_on_work",
     // "hyprland/window",
+    // "hyprland/workspaces#percontext",
     "hyprland/workspaces#percontext",
     
     

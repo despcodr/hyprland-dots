@@ -14,14 +14,15 @@
   "fixed-center": true,
   "spacing": 0,
   "margin-top": 0,
-  "margin-bottom": 0,
+  "margin-bottom": 9,
   "margin-left": 15,
   "margin-right": 15,
 
   "modules-left": [
     // "group/monitor_pc_on_work",
     // "hyprland/window",
-    "hyprland/workspaces#percontext",
+    // "hyprland/workspaces#percontext",
+    "hyprland/workspaces#empty",
     
     
   ],
@@ -48,6 +49,9 @@
     "temperature",
     "memory",
     "group/network"
+    // "custom/prev",
+    // "custom/separator#blank_3",
+    // "custom/next",
   ]
 
 }

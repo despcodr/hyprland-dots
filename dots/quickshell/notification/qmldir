@@ -1,0 +1,4 @@
+module notification
+
+NotificationPopup 1.0 NotificationPopup.qml
+NotifCard 1.0 NotifCard.qml
